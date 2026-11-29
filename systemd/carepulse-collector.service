@@ -1,0 +1,13 @@
+[Unit]
+Description=CarePulse system metrics collector
+
+[Service]
+User=__USER__
+WorkingDirectory=__PROJECT_DIR__
+ExecStart=__PROJECT_DIR__/.venv/bin/python -u collector/load_metrics.py
+Restart=always
+RestartSec=5
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target
