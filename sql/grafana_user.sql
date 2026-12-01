@@ -1,0 +1,7 @@
+-- Read-only database user for Grafana
+\getenv reader_password GRAFANA_DB_PASSWORD
+
+CREATE ROLE grafana_reader LOGIN PASSWORD :'reader_password';
+GRANT USAGE ON SCHEMA ops TO grafana_reader;
+GRANT SELECT ON ALL TABLES IN SCHEMA ops TO grafana_reader;
+ALTER DEFAULT PRIVILEGES IN SCHEMA ops GRANT SELECT ON TABLES TO grafana_reader;
