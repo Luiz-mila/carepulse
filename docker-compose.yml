@@ -13,10 +13,11 @@ services:
       retries: 10
 
   grafana:
-    image: grafana/grafana:13.3.2
+    build: ./grafana
     restart: always
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD}
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
     ports:
       - "127.0.0.1:3000:3000"
     volumes:

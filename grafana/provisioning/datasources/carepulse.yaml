@@ -1,0 +1,15 @@
+apiVersion: 1
+
+datasources:
+  - name: CarePulse
+    uid: carepulse-postgres
+    type: grafana-postgresql-datasource
+    url: db:5432
+    user: grafana_reader
+    isDefault: true
+    editable: false
+    secureJsonData:
+      password: $GRAFANA_DB_PASSWORD
+    jsonData:
+      database: carepulse
+      sslmode: disable
