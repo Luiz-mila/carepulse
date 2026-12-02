@@ -7,3 +7,6 @@ __pycache__/
 
 # Personal notes
 docs/cheatsheet.md
+
+# Raw data files (downloaded, not stored in Git)
+data/
