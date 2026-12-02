@@ -25,22 +25,25 @@ def percent_within_4_hours(attendances, over_4_hours):
 
 
 if __name__ == "__main__":
-    rows = read_rows(FILE_PATH)
+    all_rows = read_rows(FILE_PATH)
+    total_rows = [row for row in all_rows if row["Org Code"] == "TOTAL"]
+    rows = [row for row in all_rows if row["Org Code"] != "TOTAL"]
     cols = list(rows[0])[FIRST_NUMBER_COLUMN:]
 
     blanks = sum(1 for row in rows for col in cols if not row[col].strip())
     negatives = sum(1 for row in rows for col in cols if number(row, col) < 0)
     codes = [row["Org Code"] for row in rows]
-    odd_codes = [code for code in codes if len(code) != 3]
 
     print(f"Periods in the file: {sorted({row['Period'] for row in rows})}")
-    print(f"Rows: {len(rows)} | different org codes: {len(set(codes))}")
+    print(f"Organisations: {len(rows)} | different org codes: {len(set(codes))}")
     print(f"Blank cells: {blanks} | negative cells: {negatives}")
-    print(f"Unusual org codes: {odd_codes}")
 
     attendances = sum(number(row, ATTENDANCES) for row in rows)
     over_4_hours = sum(number(row, OVER_4_HOURS) for row in rows)
-    print(f"\nType 1 attendances: {attendances:,}")
+    print(f"\nType 1 attendances (sum of organisations): {attendances:,}")
+    if total_rows:
+        reported = number(total_rows[0], ATTENDANCES)
+        print(f"Type 1 attendances (TOTAL row of the file): {reported:,}")
     print(f"Within 4 hours: {percent_within_4_hours(attendances, over_4_hours):.1f}%")
 
     busiest = sorted(rows, key=lambda row: number(row, ATTENDANCES), reverse=True)
