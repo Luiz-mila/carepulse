@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: nhs_ae_monthly
+      - name: ukhsa_metric

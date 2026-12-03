@@ -3,3 +3,10 @@ version: "1.0.0"
 profile: carepulse
 
 model-paths: ["models"]
+
+
+models:
+  carepulse:
+    staging:
+      +materialized: view
+      +schema: staging
