@@ -1,10 +1,9 @@
 """Load the NHS England monthly A&E file into PostgreSQL."""
 
-import os
 from datetime import datetime
 
-import psycopg
-from dotenv import load_dotenv
+from db import connect
+from nhs_ae import FILE_PATH, FIRST_NUMBER_COLUMN, number, read_rows
 from nhs_ae import FILE_PATH, FIRST_NUMBER_COLUMN, number, read_rows
 
 INSERT_SQL = """
@@ -35,18 +34,6 @@ def build_records(rows):
         for measure in list(row)[FIRST_NUMBER_COLUMN:]:
             records.append((period, code, name, parent, measure, number(row, measure)))
     return records
-
-
-def connect():
-    """Open a database connection using the settings in the .env file."""
-    load_dotenv()
-    return psycopg.connect(
-        host="127.0.0.1",
-        port=5433,
-        user=os.environ["POSTGRES_USER"],
-        password=os.environ["POSTGRES_PASSWORD"],
-        dbname=os.environ["POSTGRES_DB"],
-    )
 
 
 def main():
