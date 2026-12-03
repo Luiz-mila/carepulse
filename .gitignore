@@ -10,3 +10,8 @@ docs/cheatsheet.md
 
 # Raw data files (downloaded, not stored in Git)
 data/
+
+# DBT temporary files and logs
+dbt/logs/
+dbt/target/
+dbt/dbt_packages/
