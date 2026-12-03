@@ -4,7 +4,6 @@ from datetime import datetime
 
 from db import connect
 from nhs_ae import FILE_PATH, FIRST_NUMBER_COLUMN, number, read_rows
-from nhs_ae import FILE_PATH, FIRST_NUMBER_COLUMN, number, read_rows
 
 INSERT_SQL = """
     INSERT INTO raw.nhs_ae_monthly
