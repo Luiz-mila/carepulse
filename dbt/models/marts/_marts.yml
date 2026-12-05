@@ -20,3 +20,10 @@ models:
               arguments:
                 to: ref('dim_provider')
                 field: provider_code
+ 
+  - name: fct_covid_pcr_daily
+    columns:
+      - name: metric_date
+        data_tests:
+          - unique
+          - not_null
