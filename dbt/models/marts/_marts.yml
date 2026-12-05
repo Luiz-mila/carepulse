@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: dim_provider
+    columns:
+      - name: provider_code
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_ae_monthly
+    columns:
+      - name: period_month
+        data_tests:
+          - not_null
+      - name: provider_code
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_provider')
+                field: provider_code
