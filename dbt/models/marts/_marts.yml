@@ -2,6 +2,7 @@ version: 2
 
 models:
   - name: dim_provider
+    description: One row per NHS provider (trust) with its latest name and parent organisation.
     columns:
       - name: provider_code
         data_tests:
@@ -9,6 +10,7 @@ models:
           - not_null
 
   - name: fct_ae_monthly
+    description: NHS England A&E activity, one row per provider and month (measures pivoted into columns).
     columns:
       - name: period_month
         data_tests:
@@ -22,6 +24,7 @@ models:
                 field: provider_code
  
   - name: fct_covid_pcr_daily
+    description: UKHSA daily COVID-19 PCR test counts for England, with a 7-day rolling average.
     columns:
       - name: metric_date
         data_tests:
