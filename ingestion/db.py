@@ -10,8 +10,8 @@ def connect():
     """Open a database connection using the settings in the .env file."""
     load_dotenv()
     return psycopg.connect(
-        host="127.0.0.1",
-        port=5433,
+        host=os.environ.get("POSTGRES_HOST", "127.0.0.1"),
+        port=int(os.environ.get("POSTGRES_PORT", "5433")),
         user=os.environ["POSTGRES_USER"],
         password=os.environ["POSTGRES_PASSWORD"],
         dbname=os.environ["POSTGRES_DB"],
