@@ -12,7 +12,7 @@ DBT = "/opt/airflow/carepulse-venv/bin/dbt"
 with DAG(
     dag_id="carepulse_pipeline",
     start_date=datetime(2026, 12, 1),
-    schedule=None,
+    schedule="0 7 * * *",
     catchup=False,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
     tags=["carepulse"],
