@@ -49,7 +49,7 @@ services:
       POSTGRES_PORT: "5432"
     ports:
       - "127.0.0.1:8090:8080"
-    mem_limit: 1536m
+    mem_limit: 2g
     command: standalone
     healthcheck:
       test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
