@@ -23,6 +23,40 @@ services:
     volumes:
       - grafana_data:/var/lib/grafana
 
+  airflow:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile
+    restart: always
+    env_file: .env
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      # The password goes through urllib so special characters are encoded safely.
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN_CMD: >-
+        python -c "import os, urllib.parse as u;
+        print('postgresql+psycopg2://'
+        + u.quote_plus(os.environ['POSTGRES_USER'])
+        + ':' + u.quote_plus(os.environ['POSTGRES_PASSWORD'])
+        + '@' + os.environ['POSTGRES_HOST'] + ':' + os.environ['POSTGRES_PORT']
+        + '/airflow', end='')"
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__PARALLELISM: "4"
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_ALL_ADMINS: "True"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+    ports:
+      - "127.0.0.1:8090:8080"
+    mem_limit: 1536m
+    command: standalone
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/api/v2/monitor/health"]
+      interval: 30s
+      retries: 5
+      start_period: 120s
+
 volumes:
   db_data:
   grafana_data:
