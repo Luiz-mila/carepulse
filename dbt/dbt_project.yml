@@ -12,3 +12,5 @@ models:
     marts:
       +materialized: table
       +schema: marts
+      +grants:
+        select: ["grafana_reader"]
