@@ -1,4 +1,4 @@
-"""CarePulse pipeline: load the UKHSA data, then build and test the dbt models."""
+"""CarePulse pipeline: load the NHS and UKHSA data, then build and test the dbt models."""
 
 from datetime import datetime, timedelta
 
@@ -17,6 +17,16 @@ with DAG(
     default_args={"retries": 2, "retry_delay": timedelta(minutes=2)},
     tags=["carepulse"],
 ):
+    download_nhs_ae = BashOperator(
+        task_id="download_nhs_ae",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} ingestion/download_nhs_ae.py",
+    )
+
+    load_nhs_ae = BashOperator(
+        task_id="load_nhs_ae",
+        bash_command=f"cd {PROJECT_DIR} && {PYTHON} ingestion/load_nhs_ae.py",
+    )
+
     load_ukhsa = BashOperator(
         task_id="load_ukhsa",
         bash_command=f"cd {PROJECT_DIR} && {PYTHON} ingestion/load_ukhsa.py",
@@ -27,4 +37,5 @@ with DAG(
         bash_command=f"cd {PROJECT_DIR}/dbt && {DBT} build",
     )
 
-    load_ukhsa >> dbt_build
+    download_nhs_ae >> load_nhs_ae
+    [load_nhs_ae, load_ukhsa] >> dbt_build
