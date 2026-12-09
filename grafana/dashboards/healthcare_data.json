@@ -1,0 +1,36 @@
+{
+  "uid": "carepulse-healthcare",
+  "title": "CarePulse - Healthcare Data",
+  "tags": ["carepulse"],
+  "schemaVersion": 39,
+  "timezone": "browser",
+  "time": { "from": "now-1y", "to": "now" },
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "COVID-19 PCR tests per day (England)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT metric_date AS time,\n       pcr_tests AS \"Tests per day\",\n       pcr_tests_7d_avg AS \"7-day average\"\nFROM analytics_marts.fct_covid_pcr_daily\nWHERE $__timeFilter(metric_date)\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "custom": { "lineWidth": 1, "fillOpacity": 10 } },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "7-day average" },
+            "properties": [{ "id": "custom.lineWidth", "value": 3 }]
+          }
+        ]
+      }
+    }
+  ]
+}
