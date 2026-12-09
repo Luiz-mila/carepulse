@@ -7,11 +7,11 @@
   "time": { "from": "now-1y", "to": "now" },
   "panels": [
     {
-      "id": 1,
-      "type": "timeseries",
-      "title": "COVID-19 PCR tests per day (England)",
+      "id": 2,
+      "type": "stat",
+      "title": "A&E Type 1: seen within 4 hours (latest month)",
       "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
-      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 0 },
+      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 0 },
       "targets": [
         {
           "refId": "A",
@@ -19,7 +19,33 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "SELECT metric_date AS time,\n       pcr_tests AS \"Tests per day\",\n       pcr_tests_7d_avg AS \"7-day average\"\nFROM analytics_marts.fct_covid_pcr_daily\nWHERE $__timeFilter(metric_date)\nORDER BY 1"
+          "rawSql": "SELECT 100.0 * (sum(attendances_type_1) - sum(over_4hrs_type_1)) / sum(attendances_type_1) AS \"Within 4 hours\"\nFROM analytics_marts.fct_ae_monthly\nWHERE period_month = (SELECT max(period_month) FROM analytics_marts.fct_ae_monthly)"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": { "unit": "percent", "decimals": 1 },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": { "calcs": ["lastNotNull"], "values": false, "fields": "" },
+        "colorMode": "none",
+        "graphMode": "none"
+      }
+    },
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "COVID-19 PCR tests per day (England)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 5 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT metric_date AS time,\n       pcr_tests AS \"Tests per day\",\n       pcr_tests_7d_avg AS \"7-day average\"\nFROM analytics_marts.fct_covid_pcr_daily\nWHERE $__timeFilter(metric_date)\n  AND NOT is_provisional\nORDER BY 1"
         }
       ],
       "fieldConfig": {
