@@ -1,4 +1,4 @@
-"""CarePulse pipeline: load the NHS and UKHSA data, then build and test the dbt models."""
+"""CarePulse pipeline: load the NHS and UKHSA data, then run dbt."""
 
 from datetime import datetime, timedelta
 

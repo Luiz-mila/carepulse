@@ -5,6 +5,7 @@ import time
 
 import psycopg
 from dotenv import load_dotenv
+
 from metrics import collect_snapshot
 
 SLEEP_SECONDS = 5
