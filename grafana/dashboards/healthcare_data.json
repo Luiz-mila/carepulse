@@ -33,11 +33,30 @@
       }
     },
     {
+      "id": 3,
+      "type": "table",
+      "title": "10 lowest: Type 1 seen within 4 hours (latest month, 1,000+ attendances)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+      "gridPos": { "h": 10, "w": 16, "x": 8, "y": 0 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT p.provider_name AS \"Provider\",\n       f.attendances_type_1 AS \"Type 1 attendances\",\n       round(100.0 * (f.attendances_type_1 - f.over_4hrs_type_1) / f.attendances_type_1, 1) AS \"Within 4 hours (%)\"\nFROM analytics_marts.fct_ae_monthly AS f\nJOIN analytics_marts.dim_provider AS p ON p.provider_code = f.provider_code\nWHERE f.period_month = (SELECT max(period_month) FROM analytics_marts.fct_ae_monthly)\n  AND f.attendances_type_1 >= 1000\nORDER BY 3\nLIMIT 10"
+        }
+      ],
+      "fieldConfig": { "defaults": {}, "overrides": [] },
+      "options": {}
+    },
+    {
       "id": 1,
       "type": "timeseries",
       "title": "COVID-19 PCR tests per day (England)",
       "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
-      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 5 },
+      "gridPos": { "h": 10, "w": 24, "x": 0, "y": 10 },
       "targets": [
         {
           "refId": "A",
