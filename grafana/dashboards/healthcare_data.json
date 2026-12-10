@@ -11,7 +11,7 @@
       "type": "stat",
       "title": "A&E Type 1: seen within 4 hours (latest month)",
       "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
-      "gridPos": { "h": 5, "w": 8, "x": 0, "y": 0 },
+      "gridPos": { "h": 10, "w": 8, "x": 0, "y": 0 },
       "targets": [
         {
           "refId": "A",
@@ -76,6 +76,47 @@
           }
         ]
       }
+    },
+    {
+      "id": 4,
+      "type": "table",
+      "title": "Data freshness (limits: UKHSA 14 days, NHS 45 days, system metrics 1 hour)",
+      "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 20 },
+      "targets": [
+        {
+          "refId": "A",
+          "datasource": { "type": "grafana-postgresql-datasource", "uid": "carepulse-postgres" },
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "SELECT source AS \"Source\",\n       newest_data_day AS \"Newest data\",\n       data_age_days AS \"Data age (days)\",\n       hours_since_load AS \"Hours since load\",\n       CASE\n         WHEN source = 'System metrics' AND hours_since_load <= 1 THEN 'OK'\n         WHEN source = 'UKHSA COVID-19 PCR tests' AND data_age_days <= 14 THEN 'OK'\n         WHEN source = 'NHS A&E (monthly)' AND data_age_days <= 45 THEN 'OK'\n         ELSE 'STALE'\n       END AS \"Status\"\nFROM ops.data_freshness\nORDER BY 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "Status" },
+            "properties": [
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } },
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "type": "value",
+                    "options": {
+                      "OK": { "color": "green", "index": 0 },
+                      "STALE": { "color": "red", "index": 1 }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "options": {}
     }
   ]
 }
