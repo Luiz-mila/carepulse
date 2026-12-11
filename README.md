@@ -154,7 +154,9 @@ tests/        pytest unit tests
 
 ## About the Author
 
-**Luiz Milaré** Data Engineer | SQL · Python · Airflow · PostgreSQL · Docker · Snowflake · AWS · Power BI
+**Luiz Milaré** 
+
+Data Engineer | SQL · Python · Airflow · PostgreSQL · Docker · Snowflake · AWS · Power BI
 
 📍 London, United Kingdom 📧 [milahercu@gmail.com](mailto:milahercu@gmail.com) 🔗 [GitHub](https://github.com/Luiz-mila) · [LinkedIn](https://www.linkedin.com/in/luiz-milar%C3%A9/)
 
